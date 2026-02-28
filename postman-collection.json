@@ -1,0 +1,262 @@
+{
+  "info": {
+    "_postman_id": "student-api-collection",
+    "name": "Student Management API",
+    "description": "Collection for testing Student Management API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Retrieve all student records"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Retrieve a specific student by ID"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Students by Department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/students/by-department?department=Computer Science",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students", "by-department"],
+          "query": [
+            {
+              "key": "department",
+              "value": "Computer Science"
+            }
+          ]
+        },
+        "description": "Filter students by department"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Add New Student (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice Cooper\",\n  \"email\": \"alice@example.com\",\n  \"enrollmentNumber\": \"EN010\",\n  \"department\": \"Artificial Intelligence\",\n  \"semester\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Add a new student record"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Update Student (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Updated\",\n  \"semester\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Update an existing student's information"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Delete Student (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/students/2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students", "2"]
+        },
+        "description": "Delete a student record"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Add Multiple Students - Example 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Robert Wilson\",\n  \"email\": \"robert@example.com\",\n  \"enrollmentNumber\": \"EN011\",\n  \"department\": \"Machine Learning\",\n  \"semester\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Add another student - Example 1"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Add Multiple Students - Example 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jessica Martinez\",\n  \"email\": \"jessica@example.com\",\n  \"enrollmentNumber\": \"EN012\",\n  \"department\": \"Computer Science\",\n  \"semester\": 2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Add another student - Example 2"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Test Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Invalid Email Test\",\n  \"email\": \"invalid-email\",\n  \"enrollmentNumber\": \"EN099\",\n  \"department\": \"Computer Science\",\n  \"semester\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Test error handling - invalid email format"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Test Missing Required Field",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Missing Email Test\",\n  \"enrollmentNumber\": \"EN098\",\n  \"department\": \"Computer Science\",\n  \"semester\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "students"]
+        },
+        "description": "Test error handling - missing required field (email)"
+      },
+      "response": []
+    },
+    {
+      "name": "11. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["health"]
+        },
+        "description": "Check if server is running"
+      },
+      "response": []
+    },
+    {
+      "name": "12. API Documentation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": [""]
+        },
+        "description": "Get API documentation and available endpoints"
+      },
+      "response": []
+    }
+  ]
+}
